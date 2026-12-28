@@ -1,0 +1,17 @@
+{
+  "name": "personal-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run build && node test/routes.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.4"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

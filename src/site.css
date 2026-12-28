@@ -1,0 +1,68 @@
+* { box-sizing:border-box }
+:root {
+  color-scheme:light dark;
+  --accent:light-dark(#1a7f37,#56d364);
+  --highlight:light-dark(#2da44e,#56d364);
+  --ink:light-dark(#19251e,#e6edf3);
+  --rule:light-dark(#bac7be,#36433b);
+  --bg:light-dark(#f2f5ef,#080c0a);
+  --paper:light-dark(#fcfefa,#0e1411);
+  --bar:light-dark(#e8efe7,#17211b);
+  --muted:light-dark(#526358,#a1b4a7);
+  --shadow:light-dark(#19251e,#000);
+}
+button { font:inherit; color:var(--accent); background:none; border:0; padding:5px; cursor:pointer }
+button:hover { text-decoration:underline dotted }
+header { gap:14px }
+header button { margin-left:auto }
+body {
+  margin:0; height:100vh; height:100dvh; overflow:hidden;
+  display:grid; place-items:center; color:var(--ink);
+  background:var(--bg); font:16px/1.7 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+.shell { width:min(1180px,94%); height:min(820px,88dvh); display:grid; grid-template-columns:clamp(150px,17vw,210px) minmax(0,1fr) }
+nav { font-size:20px; padding-top:10px; display:flex; flex-direction:column; align-items:start; gap:10px }
+header, footer, h2 { font-size:12px; text-transform:uppercase; letter-spacing:.12em }
+a { color:var(--accent); text-decoration:underline dotted; text-underline-offset:5px }
+a:hover { text-decoration-style:solid }
+nav a { color:inherit; padding:4px 0 }
+nav a:before { content:""; display:inline-block; width:2ch }
+nav a[aria-current] { color:var(--accent); font-weight:bold }
+nav a[aria-current]:before { content:">" }
+main { min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:var(--paper); border:1px solid var(--ink); box-shadow:4px 4px var(--shadow) }
+header,footer { display:flex; align-items:center; justify-content:space-between; padding:10px 20px }
+header { padding-block:5px; background:var(--bar); border-bottom:1px solid; text-transform:none; font-size:14px; letter-spacing:0 }
+header span:last-child { width:54px; height:14px; background:repeating-linear-gradient(-55deg,var(--highlight) 0 2px,transparent 2px 5px) }
+footer { border-top:1px solid var(--rule); color:var(--muted); font-size:11px }
+article { container-type:inline-size; overflow:auto; overscroll-behavior:contain; scrollbar-color:var(--highlight) transparent; padding:clamp(24px,5vw,68px); overflow-wrap:anywhere }
+@media(prefers-reduced-motion:no-preference) { article { scroll-behavior:smooth } }
+svg { display:block; width:100px; color:var(--highlight); margin-bottom:30px }
+h1 { font-size:clamp(28px,4vw,48px); line-height:1.15; letter-spacing:-.055em; margin:0 0 26px }
+h1 { --cursor-width:.47em; --cursor-gap:.22em }
+h1:after { content:""; display:inline-block; background:var(--highlight); width:var(--cursor-width); height:.83em; margin-left:var(--cursor-gap); vertical-align:-.04em }
+h1:has(> span) { display:flex; align-items:center; width:max-content; font-size:min(9.5cqw,48px) }
+h1 > span { white-space:nowrap; overflow:hidden; flex:none }
+@media (prefers-reduced-motion:no-preference) {
+  h1 > span { animation:type-name 1.44s steps(16) }
+  h1:has(> span)::after { animation:blink 1s step-end infinite }
+}
+@keyframes type-name { from { width:0 } to { width:calc(100% - var(--cursor-width) - var(--cursor-gap)) } }
+@keyframes blink { 50% { opacity:0 } }
+p { max-width:62ch }
+h2 { margin:40px 0 14px; color:var(--muted); font-weight:normal }
+.links { display:flex; flex-wrap:wrap; gap:10px 24px }
+blockquote { margin:24px 0; padding-left:20px; border-left:3px solid var(--highlight) }
+dt { font-weight:bold; margin-top:24px }
+dd { margin:4px 0 0 }
+section { border-top:1px dashed var(--rule); padding:24px 0 14px }
+section a { font-weight:bold; font-size:18px }
+section p { margin-top:8px }
+@media(max-width:680px) {
+  body { font-size:14px }
+  .shell { height:96dvh; grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr); padding-bottom:6px }
+  nav { font-size:clamp(14px,4vw,16px); flex-direction:row; justify-content:space-between; gap:0; padding:4px 0 14px }
+  nav a:before { width:0 }
+  nav a[aria-current]:before { width:1.3ch }
+  header,footer { padding:9px 12px }
+  svg { width:78px }
+}
