@@ -1,4 +1,5 @@
 * { box-sizing:border-box }
+::selection { color:#444452; background:#7bff00 }
 :root {
   color-scheme:light dark;
   --accent:light-dark(#1a7f37,#56d364);
