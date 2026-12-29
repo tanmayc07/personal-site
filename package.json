@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "post": "node scripts/new-post.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "test": "npm run build && node test/routes.mjs"

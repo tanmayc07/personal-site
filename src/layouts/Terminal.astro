@@ -1,15 +1,21 @@
 ---
+import type { CollectionEntry } from 'astro:content'
 import '../site.css'
 
 import { base, pages, pagePath } from '../metadata'
 
-interface Props { page: keyof typeof pages | '404' }
-const { page } = Astro.props
+interface Props {
+  page: keyof typeof pages | '404'
+  post?: CollectionEntry<'blog'>
+}
+const { page, post } = Astro.props
 const missing = page === '404'
 const { title, description } = missing
   ? { title: 'Page not found | Tanmay Chaudhari', description: 'The requested page could not be found.' }
-  : pages[page]
-const canonical = missing ? undefined : new URL(pagePath(page), Astro.site).href
+  : post
+    ? { title: post.data.title + ' | Tanmay Chaudhari', description: post.data.summary }
+    : pages[page]
+const canonical = missing ? undefined : new URL(pagePath(post ? `blog/${post.id}` : page), Astro.site).href
 const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main'
 const image = new URL(base + 'share.png', Astro.site).href
 ---
@@ -23,7 +29,8 @@ const image = new URL(base + 'share.png', Astro.site).href
 <meta name="author" content="Tanmay Chaudhari" />
 {(missing || preview) && <meta name="robots" content="noindex" />}
 {canonical && <link rel="canonical" href={canonical} />}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={post ? 'article' : 'website'} />
+{post && <meta property="article:published_time" content={new Date(post.data.published).toISOString()} />}
 <meta property="og:site_name" content="Tanmay Chaudhari" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
@@ -32,6 +39,7 @@ const image = new URL(base + 'share.png', Astro.site).href
 <meta property="og:image:alt" content="Tanmay Chaudhari — Computer Programmer" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="alternate" type="application/rss+xml" title="Tanmay Chaudhari" href={base + 'index.xml'} />
+<link rel="alternate" type="application/rss+xml" title="Blog" href={base + 'blog/rss.xml'} />
 <link rel="icon" href={base + 'favicon.ico'} />
 <script is:inline>
 const root = document.documentElement
@@ -44,10 +52,9 @@ try {
 <body>
 <div class="shell">
 <nav aria-label="Main">
-  {['home', 'about', 'projects'].map(name => (
+  {['home', 'about', 'projects', 'blog'].map(name => (
     <a href={pagePath(name)} aria-current={page === name ? 'page' : undefined}>{name}</a>
   ))}
-  <a href="https://techtracer.mataroa.blog">blog ↗</a>
 </nav>
 <main>
 <header>

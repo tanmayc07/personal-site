@@ -1,0 +1,22 @@
+---
+import Terminal from '../../layouts/Terminal.astro'
+import { getPosts, formatDate } from '../../blog'
+import { base, pagePath } from '../../metadata'
+
+const posts = await getPosts()
+---
+<Terminal page="blog">
+  <h1>Blog</h1>
+  <div class="blog-links">
+    <a href={pagePath('archives')}>Archive</a>
+    <a href={base + 'blog/rss.xml'}>RSS</a>
+  </div>
+  {posts.map(({ id, data }) => (
+    <section>
+      {data.draft && <strong>Draft </strong>}
+      <time datetime={data.published}>{formatDate(data.published)}</time>
+      <h2><a href={pagePath('blog/' + id)}>{data.title}</a></h2>
+      <p>{data.summary}</p>
+    </section>
+  ))}
+</Terminal>

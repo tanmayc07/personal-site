@@ -1,6 +1,15 @@
 # Blog engine
 
-Planning branch `feature/blog-engine` starts from production commit `fac3b28`. This document proposes changes. No accounts are connected.
+Planning branch `feature/blog-engine` starts from production commit `fac3b28`. Phase one implements Markdown publishing on this site only. See [the publishing guide](README.md#publish-a-blog-post). No accounts are connected. The private editor is deferred to phase two. All channel configuration and distribution below are future proposals.
+
+The current schema uses the filename as the slug and requires title, summary and a quoted published date. Drafts appear only in development. Stable external IDs and channel requests are outside phase one.
+
+### Imported sources
+
+- [Hacktoberfest](https://techtracer.mataroa.blog/blog/hacktoberfest-my-code-brewing-challenge-is-on/) · September 29, 2025
+- [Building ruxpy](https://techtracer.mataroa.blog/blog/building-ruxpy-my-journey-from-idea-to-v100/) · September 24, 2025
+
+Both public posts were converted once from the original feed. The build reads local files only.
 
 ## Reader experience
 
@@ -26,9 +35,9 @@ Use [Astro content collections](https://docs.astro.build/en/guides/content-colle
 | `src/pages/archives.astro`, `src/pages/sitemap.xml.ts`, `src/pages/blog/rss.xml.ts` | Share the published list. Escape XML and preserve base paths. |
 | `test/routes.mjs` | Check internal navigation, route coverage, canonicals, feeds, missing posts and production versus preview behavior. |
 
-## First release decisions
+## Future editor and distribution design
 
-Support both authoring paths from launch. Git on main is the source of truth for published articles. A private Cloudflare Worker handles editor requests and delivery jobs. A single D1 database holds private drafts, publish requests and delivery records. Public pages stay static. Reuse the existing Cloudflare Pages deployment and GitHub Actions checks.
+Once the editor ships, support both authoring paths. Git on main is the source of truth for published articles. A private Cloudflare Worker handles editor requests and delivery jobs. A single D1 database holds private drafts, publish requests and delivery records. Public pages stay static. Reuse the existing Cloudflare Pages deployment and GitHub Actions checks.
 
 ### Publish from the site
 
@@ -72,7 +81,7 @@ The owner connects accounts once with server-side credentials. Show only configu
 
 ## Delivery order and acceptance
 
-All four milestones form the first release. Keep production navigation unchanged until the release is ready.
+Release the static blog independently. Publishing to other services remains deferred.
 
 1. **Static reader and migration rehearsal.** Render both existing posts from reviewed Markdown. Test long code, narrow screens, dark and light themes, keyboard focus, reduced motion, legacy URLs and XML. Run `CF_PAGES_BRANCH=migrate BASE_PATH=/personal-site npm test` followed by `npm test`.
 2. **Both writing paths.** Test editor autosave, private preview, Git import, conflicts, invalid frontmatter and failed builds. Demonstrate that publishing identical Markdown through either path yields identical HTML. Check that no drafts, credentials or private assets appear in Git, public previews or build output.

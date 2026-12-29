@@ -32,4 +32,4 @@ Keep staging through the observation period. Once stable, decide whether to reti
 
 ## Blog engine
 
-See [BLOG_PLAN.md](BLOG_PLAN.md) for the next feature, including the private editor, Git authoring and opt-in cross-posting.
+Phase one adds a static blog and Markdown publishing. See [README.md](README.md#publish-a-blog-post) for authoring and [BLOG_PLAN.md](BLOG_PLAN.md) for deferred editor and cross-posting work.

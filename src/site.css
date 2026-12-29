@@ -73,3 +73,16 @@ section p { margin-top:8px }
   header,footer { padding:9px 12px }
   article > svg { width:78px }
 }
+
+.blog-links { display:flex; flex-wrap:wrap; align-items:center; gap:1.5em; margin-bottom:2em }
+time { color:var(--muted); font-size:.85em; white-space:nowrap }
+section h2, .post h2 { margin:4px 0; text-transform:none; letter-spacing:normal; line-height:1.45 }
+.post { max-width:64ch; margin-bottom:3em }
+.post h1 { font-size:clamp(25px,6cqw,38px); line-height:1.22 }
+.post h2 { margin-top:2em; font-size:1.35em; color:var(--ink); font-weight:bold }
+.post h3 { margin-top:1.6em; font-size:1.1em }
+.post pre { max-width:100%; overflow-x:auto; padding:1em }
+.post img { max-width:100%; height:auto }
+.post table { display:block; overflow-x:auto }
+.post :not(pre) > code { background:var(--bar); padding:.1em .25em }
+.post hr { border:none; border-top:1px dashed var(--rule); margin:2em 0 }
