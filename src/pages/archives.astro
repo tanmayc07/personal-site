@@ -1,8 +1,23 @@
 ---
 import Terminal from '../layouts/Terminal.astro'
+import { getPosts, formatDate } from '../blog'
+import { base, pagePath } from '../metadata'
+
+const years = Object.groupBy(await getPosts(), post => post.data.published.slice(0, 4))
 ---
 <Terminal page="archives">
   <h1>Archive</h1>
-  <p>Read my posts on <a href="https://techtracer.mataroa.blog">the blog ↗</a>.</p>
-  <p><a href="https://techtracer.mataroa.blog/rss/">Subscribe to the blog via RSS ↗</a></p>
+  <div class="blog-links">
+    <a href={pagePath('blog')}>← Blog</a>
+    <a href={base + 'blog/rss.xml'}>RSS</a>
+  </div>
+  {Object.keys(years).sort().reverse().map(year => (
+    <div>
+      <h2>{year}</h2>
+      {years[year]?.map(({ id, data }) => (
+        <p><time datetime={data.published}>{formatDate(data.published)}</time>
+          <a href={pagePath('blog/' + id)}>{data.title}</a></p>
+      ))}
+    </div>
+  ))}
 </Terminal>

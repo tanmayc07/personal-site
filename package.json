@@ -4,12 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "post": "node scripts/new-post.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "npm run build && node test/routes.mjs"
+    "test": "npm run build && node test/routes.mjs && node test/editor.mjs"
   },
   "dependencies": {
-    "astro": "7.5.4"
+    "astro": "7.5.4",
+    "markdown-it": "15.2.2",
+    "yaml": "2.9.1"
   },
   "engines": {
     "node": "24.x"

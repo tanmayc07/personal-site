@@ -1,6 +1,6 @@
 # Working on Tanmay’s portfolio
 
-Read [PLAN.md](PLAN.md) for the migration status. Check the branch and working tree before editing. The Astro migration lives on `migrate`. A push can trigger a Cloudflare build.
+Read [PLAN.md](PLAN.md) for the migration status. Check the branch and working tree before editing. Astro is live on `main`. A push can trigger a Cloudflare build.
 
 ## Development
 
@@ -12,6 +12,7 @@ Read [PLAN.md](PLAN.md) for the migration status. Check the branch and working t
 ## Site conventions
 
 - Keep pages static. Use `src/pages/` for routes, `src/layouts/Terminal.astro` for shared markup and behavior, `src/site.css` for styles and `static/` for copied assets.
+- Blog posts use Markdown and frontmatter in `src/content/blog/`. See README.md for draft and publishing steps. Keep blog builds independent of external platforms.
 - Add public page titles and descriptions to `src/metadata.ts`. Its keys feed the sitemap. Update `test/routes.mjs` for route changes. Keep the 404 out of the sitemap.
 - Use `pagePath` or `import.meta.env.BASE_URL` for internal links. Only external HTTP(S) links open a new tab. Preserve native mail links.
 - Keep scrolling inside the article. Check narrow screens, both color schemes, keyboard navigation and reduced motion after UI edits.

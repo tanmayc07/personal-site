@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '')
-const routes = ['/', '/about/', '/projects/', '/archives/']
+const postRoutes = readdirSync('dist/blog', { withFileTypes: true })
+  .filter(entry => entry.isDirectory()).map(entry => '/blog/' + entry.name + '/')
+const routes = ['/', '/about/', '/projects/', '/archives/', '/blog/', ...postRoutes]
 const origin = new URL(process.env.SITE_URL || 'https://techtracer.pages.dev').origin + base
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort(),
@@ -25,7 +27,7 @@ for (const route of routes) {
   assert.match(html, /<h1>/)
   assert.doesNotMatch(html, /<small>Index/)
   if (route === '/') assert.match(html, /<h1><span>Tanmay Chaudhari<\/span><\/h1>/)
-  for (const link of ['/', '/about/', '/projects/', '/favicon.ico']) {
+  for (const link of ['/', '/about/', '/projects/', '/blog/', '/favicon.ico']) {
     assert.ok(html.includes('href="' + base + link + '"'), route + ' missing ' + link)
   }
 }
@@ -37,4 +39,19 @@ for (const path of ['/about/', '/projects/']) {
 const redirects = readFileSync('dist/_redirects', 'utf8').split('\n')
 for (const path of ['/tags', '/tags/', '/categories', '/categories/']) {
   assert.ok(redirects.includes(path + ' /archives/ 301'))
+}
+
+const blog = readFileSync('dist/blog/index.html', 'utf8')
+const archive = readFileSync('dist/archives/index.html', 'utf8')
+const rss = readFileSync('dist/blog/rss.xml', 'utf8')
+assert.doesNotMatch(blog + archive, /mataroa\.blog/)
+assert.ok(postRoutes.includes('/blog/building-ruxpy-my-journey-from-idea-to-v100/'))
+assert.ok(postRoutes.includes('/blog/hacktoberfest-my-code-brewing-challenge-is-on/'))
+assert.equal(rss.match(/<item>/g)?.length, postRoutes.length)
+for (const route of postRoutes) {
+  for (const list of [blog, archive]) assert.ok(list.includes('href="' + base + route + '"'))
+  assert.ok(rss.includes('<guid>' + origin + route + '</guid>'))
+  const post = readFileSync('dist' + route + 'index.html', 'utf8')
+  assert.ok(post.includes('property="og:type" content="article"'))
+  assert.doesNotMatch(post, /<strong>Draft<\/strong>/)
 }

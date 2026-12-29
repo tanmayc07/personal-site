@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro'
+import { getPosts } from '../blog'
 import { pages, pagePath } from '../metadata'
 
-export const GET: APIRoute = ({ site }) => {
-  const entries = Object.keys(pages).map(page => {
+export const GET: APIRoute = async ({ site }) => {
+  const paths = [...Object.keys(pages), ...(await getPosts()).map(post => 'blog/' + post.id)]
+  const entries = paths.map(page => {
     const url = new URL(pagePath(page), site).href.replaceAll('&', '&amp;')
     return `  <url><loc>${url}</loc></url>`
   })

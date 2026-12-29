@@ -11,9 +11,13 @@ export const pages = {
     title: 'Projects | Tanmay Chaudhari',
     description: 'Explore Tanmay Chaudhari’s projects in on-device dictation, automated invoice matching and version control.',
   },
+  blog: {
+    title: 'Blog | Tanmay Chaudhari',
+    description: 'Notes on building software, learning new tools and contributing to open source.',
+  },
   archives: {
     title: 'Blog archive | Tanmay Chaudhari',
-    description: 'Find Tanmay Chaudhari’s blog posts on Mataroa.',
+    description: 'Browse Tanmay Chaudhari’s posts by year.',
   },
 }
 

@@ -1,0 +1,26 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import Terminal from '../../layouts/Terminal.astro'
+import { getPosts, formatDate } from '../../blog'
+import { pagePath } from '../../metadata'
+
+export async function getStaticPaths() {
+  return (await getPosts()).map(post => ({ params: { slug: post.id }, props: { post } }))
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+<Terminal page="blog" post={post}>
+  <div class="blog-links">
+    <a href={pagePath('blog')}>← Blog</a>
+    {post.data.draft && <strong>Draft</strong>}
+    <time datetime={post.data.published}>{formatDate(post.data.published)}</time>
+  </div>
+  <div class="post">
+    <h1>{post.data.title}</h1>
+    <Content />
+  </div>
+  <a href={pagePath('blog')}>← All posts</a>
+</Terminal>
