@@ -42,18 +42,20 @@ export async function onRequest({ request, env }) {
 
   try {
     const response = await fetch('https://github.com/login/oauth/access_token', {
-      method: 'POST', redirect: 'error', headers: { Accept: 'application/json' },
+      method: 'POST', redirect: 'manual', headers: { Accept: 'application/json' },
       body: new URLSearchParams({
         client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET,
         code: input.code, redirect_uri: callback, code_verifier: verifier,
       }),
     })
-    const token = response.ok && (await response.json()).access_token
+    if (!response.ok) return error(502, 'GitHub authorization is unavailable.')
+    const token = (await response.json()).access_token
     if (!token) return error(403, 'GitHub authorization failed.')
     const user = await fetch('https://api.github.com/user', {
-      redirect: 'error', headers: { Authorization: 'Bearer ' + token, 'User-Agent': 'techtracer-editor' },
+      redirect: 'manual', headers: { Authorization: 'Bearer ' + token, 'User-Agent': 'techtracer-editor' },
     })
-    if (!user.ok || (await user.json()).id !== owner) return error(403, 'Only the site owner can sign in.')
+    if (!user.ok) return error(502, 'GitHub identity check is unavailable.')
+    if ((await user.json()).id !== owner) return error(403, 'Only the site owner can sign in.')
     return Response.json({ token }, { headers: { ...headers, 'Set-Cookie': cookie('', 0) } })
   } catch {
     return error(502, 'GitHub sign-in is unavailable.')

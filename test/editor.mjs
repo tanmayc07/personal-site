@@ -20,6 +20,9 @@ try {
   let user = 1, isPrivate = false
   const writes = []
   globalThis.fetch = async (url, init) => {
+    if (url.endsWith('/access_token') || url.endsWith('/user')) {
+      assert.equal(init.redirect, 'manual')
+    }
     if (url.endsWith('/access_token')) return Response.json({ access_token: 'test-token' })
     if (url.endsWith('/user')) return Response.json({ id: user })
     if (url.endsWith('/blog-drafts')) return Response.json({ id: 1517083787, private: isPrivate, owner: { id: owner }, default_branch: 'main' })
@@ -33,6 +36,7 @@ try {
   assert.equal((await finish(state)).status, 403)
   user = owner
   const auth = await finish(state)
+  assert.equal(auth.status, 200)
   assert.equal(auth.headers.get('cache-control'), 'no-store')
   const repo = github((await auth.json()).token)
   await assert.rejects(repo.write('../bad', 'private', null, true))

@@ -134,6 +134,7 @@ async function start() {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code: params.get('code'), state: params.get('state') }),
   })
+  if (response.status >= 500) throw Error('Sign-in service unavailable. Try again shortly.')
   if (!response.ok) throw Error('Access denied or session expired. Sign in again.')
   repo = github((await response.json()).token)
   const { default: MarkdownIt } = await import('markdown-it')
