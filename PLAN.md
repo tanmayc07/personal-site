@@ -8,15 +8,16 @@
 - [x] Verify Cloudflare staging commit `4506ec2`. All four pages, the 404, sitemap, robots.txt, favicon and social image matched the staging build. The missing nested URL returned HTTP 404 and its home link worked.
 - [x] Test 320, 390 and 1440 pixel layouts, initial keyboard focus, reduced motion, link targets and theme persistence. Mobile and desktop Lighthouse homepage scores were 100 performance, 100 accessibility, 100 best practices and 66 SEO due to intentional staging noindex.
 - [x] Update Home and About for December 2025 graduation. Keep the approved profiles and email. Replace the unresolved portfolio URL with the repository. Preserve the Hugo RSS entries and redirect the empty tags and categories pages to Archives.
-- [ ] After the next staging push, verify the new copy, portfolio and RSS links, theme control and Cloudflare redirects from `/tags` and `/categories` with and without trailing slashes. The updated local homepage scored 100 in all four categories with production indexing enabled.
+- [x] Verified on staging at `8b04a84` — the new copy, portfolio and RSS links, theme control and Cloudflare redirects from `/tags` and `/categories` with and without trailing slashes. The updated local homepage scored 100 in all four categories with production indexing enabled.
 - [ ] Check LinkedIn and Goodreads in a regular browser. Automated requests returned 999 and 202 respectively. Review any additional inbound paths in analytics before cutover.
-- [ ] Inspect the original techtracer project’s failed preview build for `4506ec2`. The failure was on migrate, while the separate techtracer-astro project succeeded. Check branch controls before changing any production setting.
-- [ ] Decide whether to retain the active GitHub Pages mirror at https://tanmayc07.github.io/personal-site/ before merging.
+- [x] Confirmed the original Cloudflare project runs Hugo on Astro branch previews. Its preview failed at `8b04a84` because the Hugo config was removed. Production still serves Hugo.
+- [x] Retired GitHub Pages and disabled the Hugo deploy workflow. GitHub Actions now checks Astro without publishing.
+- [x] Pushed the annotated `hugo-final` tag at `3235ff957036768a23754bb435db53d83ca19650`.
 
 ## 2. Switch production
 
-1. Record the last working Hugo deployment ID, commit, domains, build command, output directory and environment settings. Tag the verified Hugo commit as `hugo-final` before merging. Retain the deployment.
-2. Confirm whether GitHub Pages is still needed. The workflow runs on pushes to main independently of Cloudflare. Resolve duplicate publishing before merging.
+1. Record the last working Hugo deployment ID, commit, domains, build command, output directory and environment settings. Verify the Cloudflare commit against `hugo-final` and retain the deployment.
+2. Check branch controls on the original Cloudflare project and review any pending production builds.
 3. Pause automatic production builds on the original Cloudflare Pages project. Merge the reviewed Astro branch into main.
 4. Keep the original domains. Set the production branch to main, Node to 24, build command to `npm run build` and output to `dist`. Leave `BASE_PATH` unset for a root deployment. Re-enable builds and deploy the merged commit.
 5. Repeat staging checks on production. Confirm public pages have no noindex directive, the 404 does, and canonical URLs and `/share.png` resolve. Submit the production sitemap to Search Console.
