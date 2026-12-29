@@ -32,4 +32,4 @@ Keep staging through the observation period. Once stable, decide whether to reti
 
 ## Blog engine
 
-Phase one adds a static blog and Markdown publishing. See [README.md](README.md#publish-a-blog-post) for authoring and [BLOG_PLAN.md](BLOG_PLAN.md) for deferred editor and cross-posting work.
+Phase one adds a static blog and Markdown publishing. See [README.md](README.md#publish-a-blog-post) for authoring and [BLOG_PLAN.md](BLOG_PLAN.md) for the private editor and deferred cross-posting work.

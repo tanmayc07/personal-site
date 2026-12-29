@@ -1,6 +1,6 @@
 # Blog engine
 
-Planning branch `feature/blog-engine` starts from production commit `fac3b28`. Phase one implements Markdown publishing on this site only. See [the publishing guide](README.md#publish-a-blog-post). No accounts are connected. The private editor is deferred to phase two. All channel configuration and distribution below are future proposals.
+Planning branch `feature/blog-engine` starts from production commit `fac3b28`. Phase one implements Markdown publishing on this site only. See [the publishing guide](README.md#publish-a-blog-post). Phase two adds an owner-only editor with local browser drafts and explicit sync to private GitHub storage. All channel configuration and distribution below are future proposals.
 
 The current schema uses the filename as the slug and requires title, summary and a quoted published date. Drafts appear only in development. Stable external IDs and channel requests are outside phase one.
 
@@ -35,33 +35,13 @@ Use [Astro content collections](https://docs.astro.build/en/guides/content-colle
 | `src/pages/archives.astro`, `src/pages/sitemap.xml.ts`, `src/pages/blog/rss.xml.ts` | Share the published list. Escape XML and preserve base paths. |
 | `test/routes.mjs` | Check internal navigation, route coverage, canonicals, feeds, missing posts and production versus preview behavior. |
 
-## Future editor and distribution design
+## Phase two · Private editor
 
-Once the editor ships, support both authoring paths. Git on main is the source of truth for published articles. A private Cloudflare Worker handles editor requests and delivery jobs. A single D1 database holds private drafts, publish requests and delivery records. Public pages stay static. Reuse the existing Cloudflare Pages deployment and GitHub Actions checks.
+The editor and Git workflow produce the same Markdown format. GitHub is the only remote store for drafts. Browser storage is local to each device. The Pages Function only exchanges sign-in credentials and checks the GitHub user ID. There is no hosted draft database. See [the editor guide](README.md#private-editor) for operational details.
 
-### Publish from the site
+## Future distribution design
 
-Open an owner-only editor from `/admin/`. Protect both UI and API with verified owner identity. Prefer a separate authenticated Worker origin if protecting that path would require changing the public domain. Test authentication and callbacks on the actual hosting setup before building the editor. Require an authenticated session, CSRF protection and authorization on every write. Never rely on a hidden URL.
-
-Write Markdown, autosave privately, preview sanitized content, edit metadata, and select connected channels. Show the destinations immediately above Publish. With no selections, the button says **Publish to my site only**. Publish validates the post, then uses a repository-scoped GitHub App to commit only approved Markdown and asset paths to main. Check the expected revision before writing. Show conflicts for review instead of overwriting Git edits. A failed build leaves the draft recoverable. Show the live URL after verification.
-
-### Publish from Git
-
-Write locally and preview with Astro. Commit only content ready to be public. A branch or PR in this repository can be read before merge. Never use a draft flag for confidentiality. Merge the Markdown into main to publish. Use the same schema and renderer as the editor.
-
-```yaml
----
-id: 69edb0cf-4ff0-4c49-8510-132bab5f1f17
-slug: building-a-dictation-app
-title: Building a dictation app for macOS
-summary: How a keyboard shortcut starts local speech recognition.
-publishedAt: "2027-01-15T14:00:00Z"
-tags: [swift, rust]
-channels: []
----
-```
-
-The date is metadata, not a scheduler. Reject future dates in a release build. Missing or empty channels mean site only. Set `channels: [dev]` to request DEV, or explicitly select multiple connected destinations. Reject unknown or duplicate entries. Do not expose channel settings or credentials in rendered HTML. Reopening an existing post shows previous deliveries and requires an explicit choice to update them.
+No third-party publishing is enabled. The following design is deferred until explicitly requested.
 
 ## Delivery after publication
 
