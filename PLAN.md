@@ -29,3 +29,7 @@ If key routes fail or the site is unusable, pause automatic production builds. I
 ## 4. After launch
 
 Keep staging through the observation period. Once stable, decide whether to retire it and use branch previews. Plan interactive widgets separately, starting with public demos before handling visitor memory or calendar access.
+
+## Blog engine
+
+See [BLOG_PLAN.md](BLOG_PLAN.md) for the next feature, including the private editor, Git authoring and opt-in cross-posting.
