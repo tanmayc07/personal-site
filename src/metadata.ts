@@ -9,7 +9,7 @@ export const pages = {
   },
   projects: {
     title: 'Projects | Tanmay Chaudhari',
-    description: 'Explore RuxPy, Write.it and other projects by Tanmay Chaudhari, from version control in Rust and Python to data analysis.',
+    description: 'Explore Tanmay Chaudhari’s projects in on-device dictation, automated invoice matching and version control.',
   },
   archives: {
     title: 'Blog archive | Tanmay Chaudhari',
