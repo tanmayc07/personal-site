@@ -5,9 +5,13 @@
 - [x] Port the terminal layout, themes and four public routes to Astro.
 - [x] Add page metadata, a social card, sitemap, robots.txt and a custom 404.
 - [x] Keep the existing production domain `https://techtracer.pages.dev` and its original Cloudflare Pages project. Leave `SITE_URL` unset to use this default.
-- [ ] Review the education timeline, project links, archive and contact information with Tanmay. Compare the old sitemap and inbound links with the new routes. Redirect changed URLs.
-- [ ] On the separate staging project built from `migrate`, check all four pages, external links, mobile layout, keyboard focus, reduced motion, themes and Lighthouse results.
-- [ ] Verify staging HTML has `noindex`. Inspect `/sitemap.xml` and `/robots.txt` for production URLs. Request a missing nested URL and confirm HTTP 404 and a working home link.
+- [x] Verify Cloudflare staging commit `4506ec2`. All four pages, the 404, sitemap, robots.txt, favicon and social image matched the staging build. The missing nested URL returned HTTP 404 and its home link worked.
+- [x] Test 320, 390 and 1440 pixel layouts, initial keyboard focus, reduced motion, link targets and theme persistence. Mobile and desktop Lighthouse homepage scores were 100 performance, 100 accessibility, 100 best practices and 66 SEO due to intentional staging noindex.
+- [x] Update Home and About for December 2025 graduation. Keep the approved profiles and email. Replace the unresolved portfolio URL with the repository. Preserve the Hugo RSS entries and redirect the empty tags and categories pages to Archives.
+- [ ] After the next staging push, verify the new copy, portfolio and RSS links, theme control and Cloudflare redirects from `/tags` and `/categories` with and without trailing slashes. The updated local homepage scored 100 in all four categories with production indexing enabled.
+- [ ] Check LinkedIn and Goodreads in a regular browser. Automated requests returned 999 and 202 respectively. Review any additional inbound paths in analytics before cutover.
+- [ ] Inspect the original techtracer project’s failed preview build for `4506ec2`. The failure was on migrate, while the separate techtracer-astro project succeeded. Check branch controls before changing any production setting.
+- [ ] Decide whether to retain the active GitHub Pages mirror at https://tanmayc07.github.io/personal-site/ before merging.
 
 ## 2. Switch production
 

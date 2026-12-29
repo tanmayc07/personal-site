@@ -31,6 +31,7 @@ const image = new URL(base + 'share.png', Astro.site).href
 <meta property="og:image" content={image} />
 <meta property="og:image:alt" content="Tanmay Chaudhari — Computer Programmer" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/rss+xml" title="Tanmay Chaudhari" href={base + 'index.xml'} />
 <link rel="icon" href={base + 'favicon.ico'} />
 <script is:inline>
 const root = document.documentElement
@@ -51,7 +52,7 @@ try {
 <main>
 <header>
   <span>~/{page}</span>
-  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>dark mode</button>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>dark</button>
   <span></span>
 </header>
 <article tabindex="0" aria-label={page}>
@@ -73,7 +74,6 @@ const system = matchMedia('(prefers-color-scheme: dark)')
 function showTheme() {
   const dark = root.style.colorScheme ? root.style.colorScheme === 'dark' : system.matches
   theme.setAttribute('aria-pressed', String(dark))
-  theme.textContent = dark ? '[x] dark' : '[ ] dark'
 }
 theme.addEventListener('click', () => {
   root.style.colorScheme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark'

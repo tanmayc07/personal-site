@@ -13,6 +13,8 @@
   --shadow:light-dark(#19251e,#000);
 }
 button { font:inherit; color:var(--accent); background:none; border:0; padding:5px; cursor:pointer }
+#theme::before { content:"[ ] "; white-space:pre }
+#theme[aria-pressed="true"]::before { content:"[x] " }
 button:hover { text-decoration:underline dotted }
 header { gap:14px }
 header button { margin-left:auto }
@@ -33,7 +35,7 @@ nav a[aria-current]:before { content:">" }
 main { min-height:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:var(--paper); border:1px solid var(--ink); box-shadow:4px 4px var(--shadow) }
 header,footer { display:flex; align-items:center; justify-content:space-between; padding:10px 20px }
 header { padding-block:5px; background:var(--bar); border-bottom:1px solid; text-transform:none; font-size:14px; letter-spacing:0 }
-header span:last-child { width:54px; height:14px; background:repeating-linear-gradient(-55deg,var(--highlight) 0 2px,transparent 2px 5px) }
+header > span:last-child { width:54px; height:14px; background:repeating-linear-gradient(-55deg,var(--highlight) 0 2px,transparent 2px 5px) }
 footer { border-top:1px solid var(--rule); color:var(--muted); font-size:11px }
 article { container-type:inline-size; overflow:auto; overscroll-behavior:contain; scrollbar-color:var(--highlight) transparent; padding:clamp(24px,5vw,68px); overflow-wrap:anywhere }
 @media(prefers-reduced-motion:no-preference) { article { scroll-behavior:smooth } }

@@ -29,3 +29,12 @@ for (const route of routes) {
     assert.ok(html.includes('href="' + base + link + '"'), route + ' missing ' + link)
   }
 }
+
+const feed = readFileSync('dist/index.xml', 'utf8')
+for (const path of ['/about/', '/projects/']) {
+  assert.ok(feed.includes('<link>' + origin + path + '</link>'))
+}
+const redirects = readFileSync('dist/_redirects', 'utf8').split('\n')
+for (const path of ['/tags', '/tags/', '/categories', '/categories/']) {
+  assert.ok(redirects.includes(path + ' /archives/ 301'))
+}
