@@ -1,5 +1,16 @@
 ---
 import Terminal from '../layouts/Terminal.astro'
+import GitHub from '../icons/github.svg'
+import LinkedIn from '../icons/linkedin-in.svg'
+import Goodreads from '../icons/goodreads-g.svg'
+import Email from '../icons/envelope.svg'
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/tanmayc07", Icon: GitHub },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hctanmay", Icon: LinkedIn },
+  { label: "Goodreads", href: "https://www.goodreads.com/tanmay-reads", Icon: Goodreads },
+  { label: "Email", href: "mailto:hctanmay@gmail.com", Icon: Email },
+]
 ---
 <Terminal page="home">
   <svg viewBox="0 0 50 44" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
@@ -12,9 +23,10 @@ import Terminal from '../layouts/Terminal.astro'
   <p>I'm a computer programmer. I earned my master’s in computer science from Binghamton University in December 2025.</p>
   <h2>Find me online</h2>
   <div class="links">
-    <a href="https://github.com/tanmayc07">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/hctanmay">LinkedIn ↗</a>
-    <a href="https://www.goodreads.com/tanmay-reads">Goodreads ↗</a>
-    <a href="mailto:hctanmay@gmail.com">Email ↗</a>
+    {socials.map(({ label, href, Icon }) => (
+      <a href={href} aria-label={label} title={label}>
+        <Icon aria-hidden="true" />
+      </a>
+    ))}
   </div>
 </Terminal>
