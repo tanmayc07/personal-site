@@ -1,0 +1,20 @@
+---
+import Terminal from '../layouts/Terminal.astro'
+---
+<Terminal page="home">
+  <svg viewBox="0 0 50 44" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+    <path fill-rule="evenodd" d="M6 0H40V2H42V31H40V33H6V31H4V2H6ZM7 3V30H39V3Z"/>
+    <path d="M10 6H36V23H10ZM27 26H36V28H27ZM10 26H13V28H10ZM9 33H37V35H9ZM4 36H42V38H44V40H46V44H0V40H2V38H4Z"/>
+    <path fill="var(--paper)" d="M15 10H18V12H20V14H22V16H20V18H18V20H15V17H17V16H19V14H17V13H15ZM24 18H31V20H24ZM5 39H41V41H5Z"/>
+  </svg>
+  <h1><span>Tanmay Chaudhari</span></h1>
+  <p>Hi there! I'm <a href={import.meta.env.BASE_URL + "about/"}>Tanmay</a> and it's good to have you here!</p>
+  <p>I'm a computer programmer. I earned my master’s in computer science from Binghamton University in December 2025.</p>
+  <h2>Find me online</h2>
+  <div class="links">
+    <a href="https://github.com/tanmayc07">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/hctanmay">LinkedIn ↗</a>
+    <a href="https://www.goodreads.com/tanmay-reads">Goodreads ↗</a>
+    <a href="mailto:hctanmay@gmail.com">Email ↗</a>
+  </div>
+</Terminal>

@@ -1,0 +1,98 @@
+---
+import '../site.css'
+
+import { base, pages, pagePath } from '../metadata'
+
+interface Props { page: keyof typeof pages | '404' }
+const { page } = Astro.props
+const missing = page === '404'
+const { title, description } = missing
+  ? { title: 'Page not found | Tanmay Chaudhari', description: 'The requested page could not be found.' }
+  : pages[page]
+const canonical = missing ? undefined : new URL(pagePath(page), Astro.site).href
+const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main'
+const image = new URL(base + 'share.png', Astro.site).href
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Tanmay Chaudhari" />
+{(missing || preview) && <meta name="robots" content="noindex" />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tanmay Chaudhari" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content="Tanmay Chaudhari — Computer Programmer" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/rss+xml" title="Tanmay Chaudhari" href={base + 'index.xml'} />
+<link rel="icon" href={base + 'favicon.ico'} />
+<script is:inline>
+const root = document.documentElement
+try {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'dark' || saved === 'light') root.style.colorScheme = saved
+} catch {}
+</script>
+</head>
+<body>
+<div class="shell">
+<nav aria-label="Main">
+  {['home', 'about', 'projects'].map(name => (
+    <a href={pagePath(name)} aria-current={page === name ? 'page' : undefined}>{name}</a>
+  ))}
+  <a href="https://techtracer.mataroa.blog">blog ↗</a>
+</nav>
+<main>
+<header>
+  <span>~/{page}</span>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false" hidden>dark</button>
+  <span></span>
+</header>
+<article tabindex="0" aria-label={page}>
+  <slot />
+</article>
+<footer><span>tanmay@local</span><span id="progress"></span></footer>
+</main>
+</div>
+<script is:inline>
+for (const link of document.links) {
+  if (['http:', 'https:'].includes(link.protocol) && link.origin !== location.origin) {
+    link.target = '_blank'
+    link.rel = 'noopener'
+  }
+}
+
+const theme = document.querySelector('#theme')
+const system = matchMedia('(prefers-color-scheme: dark)')
+function showTheme() {
+  const dark = root.style.colorScheme ? root.style.colorScheme === 'dark' : system.matches
+  theme.setAttribute('aria-pressed', String(dark))
+}
+theme.addEventListener('click', () => {
+  root.style.colorScheme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark'
+  showTheme()
+  try { localStorage.setItem('theme', root.style.colorScheme) } catch {}
+})
+system.addEventListener('change', showTheme)
+showTheme()
+
+theme.hidden = false
+const panel = document.querySelector('article')
+const progress = document.querySelector('#progress')
+function updateProgress() {
+  const distance = panel.scrollHeight - panel.clientHeight
+  progress.textContent = distance > 0 ? Math.round(panel.scrollTop / distance * 100) + '%' : 'end'
+}
+panel.addEventListener('scroll', updateProgress)
+window.addEventListener('resize', updateProgress)
+updateProgress()
+</script>
+</body>
+</html>
